@@ -1,4 +1,4 @@
-/* Infinity Corporation — Option C interactions */
+/* Infinity Corporation interactions */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');

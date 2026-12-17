@@ -1,8 +1,8 @@
-# Only option C is published; everything else stays local
+# Only the website is published; everything else stays local
 /*
 !/.gitignore
 !/README.md
-!/option-c/
+!/website/
 !/assets/
 /assets/*
 !/assets/aboutimage_1706675517496.png
