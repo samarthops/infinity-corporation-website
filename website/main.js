@@ -86,12 +86,16 @@
   var burger = $('.burger'), links = $('.nav-links');
   if (burger) burger.addEventListener('click', function () {
     burger.classList.toggle('open'); links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', links.classList.contains('open'));
     document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
   });
-  var sticky = $('.sticky-cta');
+  var sticky = $('.sticky-cta'), lastY = 0;
   function onScroll() {
     if (header) header.classList.toggle('scrolled', window.scrollY > 30);
     if (sticky) sticky.classList.toggle('show', window.scrollY > 420);
+    /* on small screens keep the button out of the way while reading downwards */
+    if (sticky) sticky.classList.toggle('away', window.innerWidth <= 860 && window.scrollY > lastY);
+    lastY = window.scrollY;
     processTick();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -104,7 +108,7 @@
     var u = new URL(a.href);
     if (u.hash && u.pathname === location.pathname && u.search === location.search) {
       /* jump within this page: no reload follows, so never fade out */
-      if (burger) { burger.classList.remove('open'); links.classList.remove('open'); document.body.style.overflow = ''; }
+      if (burger) { burger.classList.remove('open'); links.classList.remove('open'); document.body.style.overflow = ''; burger.setAttribute('aria-expanded', 'false'); }
       return;
     }
     if (reduce) return;
@@ -257,7 +261,7 @@
   if (pg) {
     pg.innerHTML = PRODUCTS.map(function (p, i) {
       var q = 'contact.html?op=' + encodeURIComponent(p[1] === 'Tooling' ? '' : p[1]) + '&tool=' + encodeURIComponent(p[0]) + '#rfq';
-      return '<article class="card prod" data-cat="' + p[1] + '" style="--i:' + i + '"><div class="top"><div class="gl">' + svg(p[1]) + '</div><span class="tag">' + (p[1] === 'Drilling' ? 'Hole Making' : p[1] === 'Tooling' ? 'Tooling System' : p[1]) + '</span></div><h3>' + p[0] + '</h3><p>' + p[2] + '</p><div class="specs"><div>Size range <b>[per catalog]</b></div><div>Grades / coating <b>[per catalog]</b></div></div><a class="q" href="' + q + '">Request quote →</a></article>';
+      return '<article class="card prod" data-cat="' + p[1] + '" style="--i:' + i + '"><div class="top"><div class="gl">' + svg(p[1]) + '</div><span class="tag">' + (p[1] === 'Drilling' ? 'Hole Making' : p[1] === 'Tooling' ? 'Tooling System' : p[1]) + '</span></div><h3>' + p[0] + '</h3><p>' + p[2] + '</p><a class="q" href="' + q + '">Request quote →</a></article>';
     }).join('');
     var fl = $('#filters');
     var cats = ['All'].concat(CATS.map(function (c) { return c.k; }));
@@ -308,7 +312,14 @@
     if (bits.length) { var pf = $('#prefill'); pf.textContent = 'We pre-filled your enquiry: ' + bits.join(' · '); pf.classList.add('show'); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.style.display = 'none'; $('#ok').classList.add('show');
+      if (!form.reportValidity()) return;
+      var lines = [];
+      $$('input, select, textarea', form).forEach(function (el) {
+        if (el.value.trim()) lines.push($('label[for="' + el.id + '"]', form).textContent + ': ' + el.value.trim());
+      });
+      location.href = 'mailto:info@infinity-corp.in?subject=' + encodeURIComponent('Website enquiry from ' + $('#f-name').value.trim()) +
+        '&body=' + encodeURIComponent(lines.join('\r\n'));
+      $('#ok').classList.add('show');
     });
   }
 
