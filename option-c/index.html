@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinity Corporation | Excellence for Solutions — Cutting Tools & Machining Support, Pune</title>
+<meta name="description" content="Infinity Corporation, Bhosari, Pune — cutting tools, tooling systems, regrinding and machining support. Tell us the part; we'll find the tool.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow"><!--proto-meta-->
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Infinity Corporation home"><img src="../assets/logo.png" alt="Infinity Corporation logo"><span>Infinity Corporation<small>Excellence for Solutions</small></span></a>
+    <button class="burger" aria-label="Menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-primary" href="contact.html#rfq">Get a Quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Tools · Tooling systems · Machining support</span>
+      <h1 class="split-words">Tell us the <em class="hl">part.</em> We'll find the <em class="hl">tool.</em></h1>
+      <p class="lead">Infinity Corporation brings cutting tools, tooling systems and shop-floor engineering support together — so your machines keep cutting and your cost per component keeps falling.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#finder">Find your tool <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="contact.html#rfq">Request a quote</a>
+      </div>
+      <div class="hero-meta">
+        <div><b><span data-count="10" data-suffix="+">10+</span></b><span>Years of experience</span></div>
+        <div><b>7</b><span>Tool categories</span></div>
+        <div><b>10</b><span>Support services</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="layer blob" data-depth=".4"></div>
+      <div class="layer rings" data-depth=".7">
+        <svg viewBox="0 0 400 400"><circle class="r1" cx="200" cy="200" r="190" fill="none" stroke="#1B5E7B" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 10"/><circle class="r2" cx="200" cy="200" r="160" fill="none" stroke="#E8702A" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="40 14"/><circle cx="200" cy="10" r="7" fill="#E8702A"/></svg>
+      </div>
+      <div class="layer photo" data-depth="1"><img src="../assets/hero-tools.png" alt=""></div>
+      <div class="layer chip c1" data-depth="1.6"><i></i>Turning</div>
+      <div class="layer chip c2" data-depth="1.2"><i></i>Milling</div>
+      <div class="layer chip c3" data-depth="1.8"><i></i>Drilling</div>
+      <div class="layer chip c4" data-depth="1.4"><i></i>Threading</div>
+      <div class="layer badge" data-depth="1.1"><b>Regrind</b><span>&amp; retip services</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Turning</span><span>Milling</span><span>Grooving</span><span>Tool Hole Making</span><span>Tooling System</span><span>Threading</span><span>Boring</span>
+  <span>Turning</span><span>Milling</span><span>Grooving</span><span>Tool Hole Making</span><span>Tooling System</span><span>Threading</span><span>Boring</span>
+</div></div>
+
+<!-- TOOL FINDER -->
+<section class="finder-wrap" id="finder-sec">
+  <div class="container">
+    <div class="finder reveal" id="finder">
+      <div class="finder-side">
+        <span class="eyebrow">Part-first</span>
+        <h2>Find your <em class="hl">tool</em> in three taps</h2>
+        <p>Start with what you're machining, not a catalog number. Pick the operation and the material and we'll shortlist the tool types to talk about — then send it straight to an engineer.</p>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="step-label" id="stepLabel">Step 1 of 3 — the operation</div>
+      </div>
+      <div class="finder-main">
+        <div class="panel show" id="p1"><h3>What are you machining?</h3><div class="opts" id="opts1"></div></div>
+        <div class="panel" id="p2"><h3>What is the work material?</h3><div class="opts mats" id="opts2"></div><button class="back" data-back="1">← Change operation</button></div>
+        <div class="panel" id="p3">
+          <h3>Tool types worth discussing</h3>
+          <div class="res-summary" id="resSummary"></div>
+          <div class="results" id="results"></div>
+          <p class="tip" id="tip"></p>
+          <div class="res-actions"><button class="back" data-back="1" style="margin:0">← Change material</button><button class="back" data-restart="1" style="margin:0">Start over</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Product range</span><h2>Seven families, one <em class="hl">partner</em></h2><p>Everything from the insert in your turning holder to the system that holds it in the spindle.</p></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Beyond the box</span><h2>Support that stays on the <em class="hl">shop floor</em></h2><p>Ten ways we help you get more out of every machine. Hover or tap a card to see more.</p></div>
+    <div class="svc-grid" id="svcGrid"></div>
+    <div class="center-cta reveal"><a class="btn btn-ghost" href="services.html">All services <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">How we work</span><h2>From your drawing to a <em class="hl" style="color:#FFC9A5">stable process</em></h2><p>A simple, consultative path. Scroll to follow it.</p></div>
+    <div class="track-wrap">
+      <svg class="track-svg" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M20 0V100"/><path class="fg" pathLength="1" d="M20 0V100"/></svg>
+      <div class="pstep reveal"><div class="box"><b>Understand</b><p>Your component, material, machine and the result you need — cycle time, finish, tool life, cost.</p></div><span class="node">1</span></div>
+      <div class="pstep reveal"><div class="box"><b>Analyze</b><p>We shortlist suitable tool types and process options and explain the trade-offs plainly.</p></div><span class="node">2</span></div>
+      <div class="pstep reveal"><div class="box"><b>Deliver</b><p>The right tooling, on time — our mission is timely delivery, high quality and cost-effectiveness.</p></div><span class="node">3</span></div>
+      <div class="pstep reveal"><div class="box"><b>Support</b><p>Application and technical support, programming help, and regrinding or retipping to keep cost per part down.</p></div><span class="node">4</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Components we serve</span><h2>The parts behind the <em class="hl">tools</em></h2><p>Automotive and heavy-engineering components from our project showcase — each one a real machining challenge.</p></div>
+    <div class="comp-rail">
+      <div class="card comp reveal zoom" style="--d:0"><div class="im"><img src="../assets/faq_1707999754140.png" alt="Steering knuckle" loading="lazy"></div><div class="cap">Steering Knuckles</div></div>
+      <div class="card comp reveal zoom" style="--d:1"><div class="im"><img src="../assets/faq_1705141624814.png" alt="Slip yoke" loading="lazy"></div><div class="cap">Slip Yoke</div></div>
+      <div class="card comp reveal zoom" style="--d:2"><div class="im"><img src="../assets/faq_1707557009953.png" alt="Hydraulic plate" loading="lazy"></div><div class="cap">Hydraulic Plate</div></div>
+      <div class="card comp reveal zoom" style="--d:3"><div class="im"><img src="../assets/faq_170800046523.png" alt="Crank shaft" loading="lazy"></div><div class="cap">Crank Shaft</div></div>
+      <div class="card comp reveal zoom" style="--d:4"><div class="im"><img src="../assets/faq_1707371529228.png" alt="Flange yoke" loading="lazy"></div><div class="cap">Flange Yoke</div></div>
+      <div class="card comp reveal zoom" style="--d:5"><div class="im"><img src="../assets/faq_1707999771165.png" alt="Oil pump" loading="lazy"></div><div class="cap">Oil Pump</div></div>
+    </div>
+    <div class="industries reveal"><span class="pill">Aerospace</span><span class="pill">Automotive</span><span class="pill">Medical</span><span class="pill">Oil &amp; Gas</span><span class="pill">Mining</span><span class="pill">Construction</span><span class="pill">Electrical</span></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="background:var(--bg2)">
+  <div class="container why-grid">
+    <div class="why-img reveal left">
+      <div class="frame"><img src="../assets/aboutimage_1706675517496.png" alt="Close-up of a precision cutting blade in a fixture" loading="lazy"></div>
+      <div class="big"><b><span data-count="10" data-suffix="+">10+</span></b>Years of experience</div>
+    </div>
+    <div class="reveal right">
+      <span class="eyebrow">Why Infinity</span>
+      <h2>Dependable service, committed to <em class="hl">excellence</em></h2>
+      <p class="lead" style="margin-top:1rem">Precision leaders in low-to-medium volume manufacturing — always striving for your satisfaction.</p>
+      <div class="vm">
+        <div class="card"><h3>Our mission</h3><p>Customer satisfaction through timely delivery, high quality and cost-effectiveness — with respect in every interaction.</p></div>
+        <div class="card"><h3>Our vision</h3><p>To be the trusted partner driving progress in every industry we engage with.</p></div>
+      </div>
+      <div class="vals"><span class="pill o">Respect</span><span class="pill o">Dependable service</span><span class="pill o">Committed to excellence</span><span class="pill o">Your satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RFQ -->
+<section class="rfq" style="padding-top:clamp(64px,9vw,120px)">
+  <div class="container">
+    <div class="rfq-box reveal zoom">
+      <div style="position:relative;z-index:1"><h2>Got a part on the machine <em class="hl" style="color:#FFC9A5">right now?</em></h2><p>Tell us the operation and material — an engineer will come back to you. Mon–Sat, 9 AM – 6 PM.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="contact.html#rfq">Request a quote <span class="arr">→</span></a><a class="btn btn-ghost" href="tel:+919638521470">+91 96385 21470</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div><div class="foot-logo"><img src="../assets/logo.png" alt="Infinity Corporation"></div><p>Excellence for Solutions! Cutting tools, tooling systems and machining support from Bhosari, Pune.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="products.html?cat=Turning">Turning</a></li><li><a href="products.html?cat=Milling">Milling</a></li><li><a href="products.html?cat=Drilling">Tool Hole Making</a></li><li><a href="products.html?cat=Boring">Boring</a></li></ul></div>
+      <div><h4>Visit &amp; call</h4><ul><li>H4-Jai Ganesh Samrajya, Spine Road, Bhosari, Pune, Maharashtra</li><li><a href="tel:+919638521470">+91 9638521470</a></li><li><a href="mailto:info@infinity-corp.in">info@infinity-corp.in</a></li><li>Mon–Sat, 9:00 AM – 6:00 PM</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© Infinity Corporation. All rights reserved.</span><span class="proto">Design prototype — Option C</span></div>
+  </div>
+</footer>
+<a class="sticky-cta" href="contact.html#rfq"><i class="pulse"></i><span class="t">Talk to our engineer</span><span aria-hidden="true">→</span></a>
+<script src="main.js"></script>
+<!--proto-back-->
+</body>
+</html>

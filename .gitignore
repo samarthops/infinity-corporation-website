@@ -1,0 +1,16 @@
+# Only option C is published; everything else stays local
+/*
+!/.gitignore
+!/README.md
+!/option-c/
+!/assets/
+/assets/*
+!/assets/aboutimage_1706675517496.png
+!/assets/faq_1705141624814.png
+!/assets/faq_1707371529228.png
+!/assets/faq_1707557009953.png
+!/assets/faq_1707999754140.png
+!/assets/faq_1707999771165.png
+!/assets/faq_170800046523.png
+!/assets/hero-tools.png
+!/assets/logo.png
