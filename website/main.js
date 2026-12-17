@@ -23,21 +23,33 @@
   };
   function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || ICON.Tooling) + '</svg>'; }
 
+  var CATIMG = {Turning: 'inserts', Milling: 'cutters', Grooving: 'grooving.svg', Drilling: 'drill.svg', Tooling: 'holders', Threading: 'tap', Boring: 'boring', Indexable: 'facemill', Solid: 'endmills', Oil: 'coolant', Washing: 'washing.svg', Wheels: 'grinding', Brush: 'brush'};
+  var BRANDS = {Turning: 'Sumitomo', Milling: 'Ceratizit, Palbit', Drilling: 'Komet, ICRT', Tooling: 'KTA, Schunk', Threading: 'Karmax', Indexable: 'Infinity Corporation', Solid: 'Infinity Corporation', Oil: 'Oemeta, ITW', Washing: 'ITW', Wheels: 'Norton'};
+  function photo(n, alt) {
+    return n ? '<img src="' + (n.indexOf('.svg') > 0 ? 'assets/art/' + n : 'assets/img/' + n + '.jpg') + '" alt="' + alt + '" loading="lazy">' : '<span class="noimg">Photo needed</span>';
+  }
+
   /* ---------- data ---------- */
   var CATS = [
     { k: 'Turning', d: 'Inserts and holders for external and internal turning.' },
     { k: 'Milling', d: 'End mills, face mills and shoulder cutters.' },
     { k: 'Grooving', d: 'Grooving and parting-off tools.' },
-    { k: 'Drilling', n: 'Tool Hole Making', d: 'Drills, U-drills and reamers.' },
+    { k: 'Drilling', n: 'Hole Making', d: 'Drills, U-drills and reamers. Drilling: 1 mm to 150 mm.' },
     { k: 'Tooling', n: 'Tooling System', d: 'Holders, collets and arbors.' },
     { k: 'Threading', d: 'Thread mills, inserts and taps.' },
-    { k: 'Boring', d: 'Boring bars, heads and inserts.' }
+    { k: 'Boring', d: 'Boring bars, heads and inserts.' },
+    { k: 'Indexable', n: 'Indexable Tooling', d: 'Indexable tools from Infinity Corporation.' },
+    { k: 'Solid', n: 'Solid Carbide', d: 'Solid carbide round tools from Infinity Corporation.' },
+    { k: 'Oil', n: 'Cutting Oil', d: 'Cutting oils and coolants.' },
+    { k: 'Washing', n: 'Washing Agent', d: 'Component washing agents.' },
+    { k: 'Wheels', n: 'Grinding Wheels', d: 'Wheels for grinding operations.' },
+    { k: 'Brush', n: 'Brush & Deburring', d: 'Brushes and deburring tools.' }
   ];
   var OPS = {
     Turning: { d: 'Outside / inside diameters', tools: [['Indexable Turning Insert + Holder', 'General roughing and finishing of diameters and faces.'], ['Profiling / Finishing Insert', 'For contours and surface-finish-critical features.'], ['Quick-change Tooling System', 'Faster tool changes and repeatable set-ups.']] },
     Milling: { d: 'Faces, slots, pockets', tools: [['Solid Carbide End Mill', 'Slotting, profiling and finishing in a wide range of sizes.'], ['Indexable Face Mill', 'Efficient facing and surface machining.'], ['Shoulder / Slot Mill', 'Square shoulders, steps and deep slots.']] },
     Grooving: { d: 'Grooves, parting-off', tools: [['Grooving Insert + Blade', 'External and internal groove forms.'], ['Parting-off Blade + Insert', 'Cutting off bar and tube stock.'], ['Face Grooving Tool', 'Grooves cut into the face of a component.']] },
-    Drilling: { d: 'Holes, reaming', tools: [['Indexable U-Drill', 'Larger-diameter holes with replaceable inserts.'], ['Solid Carbide Drill', 'Precise, repeatable holes in smaller diameters.'], ['Reamer', 'Final size and finish for close-tolerance holes.']] },
+    Drilling: { d: '1 mm to 150 mm, reaming', tools: [['Indexable U-Drill', 'Larger-diameter holes with replaceable inserts.'], ['Solid Carbide Drill', 'Precise, repeatable holes in smaller diameters.'], ['Reamer', 'Final size and finish for close-tolerance holes.']] },
     Threading: { d: 'Internal / external threads', tools: [['Thread Mill', 'Threads cut by milling — one tool, many pitches.'], ['Threading Insert + Holder', 'Turned external and internal threads.'], ['Tap', 'Fast internal threads in drilled holes.']] },
     Boring: { d: 'Enlarging, finishing bores', tools: [['Boring Bar', 'Internal turning and boring of existing holes.'], ['Fine Boring Head', 'Fine adjustment for tight bore tolerances.'], ['Boring Insert', 'Replaceable cutting edges for bars and heads.']] }
   };
@@ -68,14 +80,23 @@
     ['Boring Bar', 'Boring', 'Internal turning and boring of existing holes.'],
     ['Fine Boring Head', 'Boring', 'Fine-adjust boring for tight tolerances.']
   ];
+  PRODUCTS.push(
+    ['Infinity Indexable Tool', 'Indexable', 'Indexable tooling under the Infinity Corporation name.'],
+    ['Solid Carbide Round Tool', 'Solid', 'Round tools under the Infinity Corporation name.'],
+    ['Cutting Oil', 'Oil', 'Cutting oils and coolants for machining.'],
+    ['Washing Agent', 'Washing', 'Cleaning machined components.'],
+    ['Grinding Wheel', 'Wheels', 'Wheels matched to the job and material.'],
+    ['Brush & Deburring Tool', 'Brush', 'Removing burrs and finishing edges.']
+  );
+  var PIMG = {'Indexable Turning Insert': 'inserts', 'Solid Carbide End Mill': 'endmills', 'Indexable Face Mill': 'facemill', 'Shoulder Mill': 'cutters', 'Reamer': 'reamer', 'Tool Holder / Arbor': 'holders', 'Tap': 'tap', 'Boring Bar': 'boring', 'Turning Tool Holder': 'turnholder', 'Profiling Insert': 'profile', 'Grooving Insert': 'grooving.svg', 'Parting-off Blade': 'parting.svg', 'Indexable U-Drill': 'udrill.svg', 'Solid Carbide Drill': 'drill.svg', 'ER Collet Chuck': 'collet', 'Thread Mill': 'threadmill.svg', 'Threading Insert': 'threadinsert.svg', 'Fine Boring Head': 'borehead', 'Infinity Indexable Tool': 'facemill', 'Solid Carbide Round Tool': 'endmills', 'Cutting Oil': 'coolant', 'Grinding Wheel': 'grinding', 'Washing Agent': 'washing.svg', 'Brush & Deburring Tool': 'brush'};
   var SERVICES = [
     ['Productivity Improvement', 'Enhancing efficiency for optimal performance', 'We look at cycle times, tool choices and set-ups together and show where time is being lost on the shop floor.'],
-    ['Tool Management System', 'Streamlining efficiency and maximizing productivity', 'A structured way to organise, issue, track and re-order tooling so the right tool is ready when the machine needs it.'],
+    ['Tool Management System', 'Streamlining efficiency and maximizing productivity', 'A structured way to organise, issue, track and re-order tooling so the right tool is ready when the machine needs it, reviewed on a cost-per-component (CPC) basis.'],
     ['Turnkey Project Solutions', 'Your one-stop solution for seamless project execution', 'From tooling selection to proving out the process, we help take a component project from drawing to stable production.'],
     ['Programming Support', 'Streamlining CNC machining with programming support', 'Help with CNC programs and tool paths so the tooling you choose is used the way it was designed to be.'],
     ['Application Support', 'Optimizing tool-industry operations', 'On-the-job guidance on how a tool should be applied to your material, machine and component.'],
     ['Technical Support', 'Elevating tool-industry performance', 'Answers when a tool wears early, chatters or leaves a poor finish — troubleshooting alongside your operators.'],
-    ['Tool Refreshment Services', 'Regrinding / Retipping', 'Worn tools can often be given a second life through regrinding or retipping, lowering your cost per component.'],
+    ['Tool Regrinding & Reforming', 'Regrind and reform services', 'Worn tools can often be given a second life through regrinding or reforming, lowering your cost per component.'],
     ['Process Enhancement', 'Streamlined manufacturing', 'Reviewing the machining process step by step to remove avoidable cost and variation.'],
     ['Cost-Cutting Tactics', 'Analysis for profit maximization', 'A cost-per-component view of tooling that shows where savings are real.'],
     ['Technical Consultancy', 'Expert guidance for sustainable business growth', 'Independent engineering advice when planning new components, machines or product lines.']
@@ -187,7 +208,7 @@
   /* ---------- home: categories, services flip ---------- */
   var catGrid = $('#catGrid');
   if (catGrid) catGrid.innerHTML = CATS.map(function (c, i) {
-    return '<a href="products.html?cat=' + c.k + '" class="card cat reveal zoom" style="--d:' + i + '"><div class="ico">' + svg(c.k) + '</div><div><h3>' + (c.n || c.k) + '</h3><p>' + c.d + '</p><div class="go">Browse →</div></div></a>';
+    return '<a href="products.html?cat=' + c.k + '" class="card cat reveal zoom" style="--d:' + i + '"><div class="ico">' + photo(CATIMG[c.k], '') + '</div><div><h3>' + (c.n || c.k) + '</h3><p>' + c.d + '</p>' + (BRANDS[c.k] ? '<p class="brands">' + BRANDS[c.k] + '</p>' : '') + '<div class="go">Browse →</div></div></a>';
   }).join('');
   var svcGrid = $('#svcGrid');
   if (svcGrid) {
@@ -209,7 +230,7 @@
     var dots = $$('.dots i', finder), label = $('#stepLabel');
     var labels = ['Step 1 of 3 — the operation', 'Step 2 of 3 — the work material', 'Your shortlist'];
     $('#opts1').innerHTML = Object.keys(OPS).map(function (k, i) {
-      return '<button class="opt" style="--i:' + i + '" data-op="' + k + '">' + svg(k) + k + '<small>' + OPS[k].d + '</small></button>';
+      return '<button class="opt" style="--i:' + i + '" data-op="' + k + '">' + photo(CATIMG[k], '') + k + '<small>' + OPS[k].d + '</small></button>';
     }).join('');
     $('#opts2').innerHTML = Object.keys(MATS).map(function (k, i) {
       return '<button class="opt" style="--i:' + i + '" data-mat="' + k + '">' + svg(k) + MATS[k][0] + '</button>';
@@ -261,7 +282,7 @@
   if (pg) {
     pg.innerHTML = PRODUCTS.map(function (p, i) {
       var q = 'contact.html?op=' + encodeURIComponent(p[1] === 'Tooling' ? '' : p[1]) + '&tool=' + encodeURIComponent(p[0]) + '#rfq';
-      return '<article class="card prod" data-cat="' + p[1] + '" style="--i:' + i + '"><div class="top"><div class="gl">' + svg(p[1]) + '</div><span class="tag">' + (p[1] === 'Drilling' ? 'Hole Making' : p[1] === 'Tooling' ? 'Tooling System' : p[1]) + '</span></div><h3>' + p[0] + '</h3><p>' + p[2] + '</p><a class="q" href="' + q + '">Request quote →</a></article>';
+      return '<article class="card prod" data-cat="' + p[1] + '" style="--i:' + i + '"><div class="top"><div class="gl">' + photo(PIMG[p[0]], p[0]) + '</div><span class="tag">' + (CATS.filter(function (c) { return c.k === p[1]; })[0].n || p[1]) + '</span></div><h3>' + p[0] + '</h3><p>' + p[2] + '</p>' + (BRANDS[p[1]] ? '<p class="brands">Brands: ' + BRANDS[p[1]] + '</p>' : '') + '<a class="q" href="' + q + '">Request quote →</a></article>';
     }).join('');
     var fl = $('#filters');
     var cats = ['All'].concat(CATS.map(function (c) { return c.k; }));
@@ -321,6 +342,38 @@
         '&body=' + encodeURIComponent(lines.join('\r\n'));
       $('#ok').classList.add('show');
     });
+  }
+
+  /* ---------- photo slider ---------- */
+  var slider = $('#slider');
+  if (slider) {
+    var held = false;
+    var slide = function (dir) {
+      var step = slider.firstElementChild.getBoundingClientRect().width + 16;
+      var max = slider.scrollWidth - slider.clientWidth;
+      var to = slider.scrollLeft + dir * step;
+      if (to > max + step / 2) to = 0; else if (to < -step / 2) to = max;
+      slider.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    var box = slider.parentNode;
+    $$('[data-slide]', box).forEach(function (b) { b.addEventListener('click', function () { slide(+b.dataset.slide); }); });
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { box.addEventListener(ev, function () { held = true; }, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { box.addEventListener(ev, function () { held = false; }); });
+    if (!reduce) setInterval(function () { if (!held && !document.hidden) slide(1); }, 4000);
+  }
+
+  /* ---------- hero tool slideshow ---------- */
+  var show = $('.hero-art .show');
+  if (show && !reduce) {
+    var shots = $$('figure', show), at = 0, stop = false;
+    show.addEventListener('mouseenter', function () { stop = true; });
+    show.addEventListener('mouseleave', function () { stop = false; });
+    setInterval(function () {
+      if (stop || document.hidden) return;
+      shots[at].classList.remove('on');
+      at = (at + 1) % shots.length;
+      shots[at].classList.add('on');
+    }, 3000);
   }
 
   onScroll();
