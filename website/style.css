@@ -166,7 +166,7 @@ em.hl{font-style:italic;color:var(--teal)}
 .svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
 .flip{perspective:1000px;height:200px;cursor:pointer}
 .flip-in{position:relative;width:100%;height:100%;transition:transform .8s var(--ease);transform-style:preserve-3d}
-.flip:hover .flip-in,.flip.open .flip-in{transform:rotateY(180deg)}
+.flip:hover .flip-in,.flip:focus-within .flip-in,.flip.open .flip-in{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;border-radius:24px;padding:1.3rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .flip .f{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .flip .f .num{font-family:var(--serif);font-size:2.2rem;color:var(--orange);line-height:1}
@@ -240,6 +240,7 @@ em.hl{font-style:italic;color:var(--teal)}
 /* sticky cta */
 .sticky-cta{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:.7rem;background:var(--orange);color:#fff;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;box-shadow:0 16px 36px -10px rgba(232,112,42,.8);transform:translateY(120px);transition:transform .6s var(--ease),background .3s}
 .sticky-cta.show{transform:none}
+.sticky-cta.show.away:not(:focus-visible){transform:translateY(160%)}
 .sticky-cta:hover{background:var(--orange-d)}
 .sticky-cta .pulse{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
@@ -327,7 +328,7 @@ html.js .reveal.done{transition-property:transform,opacity,box-shadow;transition
 
 /* responsive */
 @media(max-width:1060px){
-  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
   .comp-rail{grid-template-columns:repeat(3,1fr)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .prod-grid{grid-template-columns:repeat(2,1fr)}
@@ -339,8 +340,8 @@ html.js .reveal.done{transition-property:transform,opacity,box-shadow;transition
   .nav-links{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:1.6rem;font-size:1.5rem;font-family:var(--serif);transform:translateX(100%);transition:transform .5s var(--ease);z-index:65}
   .nav-links.open{transform:none}
   .hero-grid,.finder,.why-grid,.rfq-box,.contact-grid{grid-template-columns:1fr}
-  .hero{padding-top:110px}
-  .hero-art{max-width:420px;order:-1;margin-bottom:.5rem}
+  .hero{padding-top:104px}
+  .hero-art{max-width:420px;margin-top:1rem}
   .why-img{max-width:380px;margin-inline:auto}
   .rfq-box .cta-row{justify-content:flex-start}
   .scroll-cue{display:none}
@@ -359,10 +360,44 @@ html.js .reveal.done{transition-property:transform,opacity,box-shadow;transition
   .cat:nth-child(1){grid-column:auto}
   .foot-grid{grid-template-columns:1fr}
   .hero-meta{gap:1.2rem}
-  .chip.c2,.chip.c3{display:none}
+  .chip{display:none}
+  .page-hero{padding:118px 0 40px}
   .sticky-cta span.t{display:none}.sticky-cta{padding:.9rem}
   .acc-body .in{padding-left:1.6rem}
   .why-img .big{right:0}
+}
+/* even headings, centred lists, full-size hero numbers */
+h1,h2,h3{text-wrap:balance}
+.acc{margin-inline:auto}
+.hero-meta b span{font-size:inherit}
+/* large monitors */
+@media(min-width:1600px){
+  html{font-size:112.5%}
+  body{font-size:1.125rem}
+  .container{width:min(1440px,90%)}
+  .hero-art{max-width:660px}
+  .hero{min-height:min(100vh,1000px)}
+}
+@media(min-width:2200px){
+  html{font-size:131.25%}
+  body{font-size:1.3125rem}
+  .container{width:min(1760px,88%)}
+  .hero-art{max-width:780px}
+}
+/* narrow phones */
+@media(max-width:400px){
+  .brand img{height:46px;width:46px}
+  .brand span{font-size:.95rem}
+  .brand small{font-size:.55rem;letter-spacing:.06em;white-space:nowrap}
+}
+/* phones held sideways */
+@media(max-height:500px) and (orientation:landscape){
+  .brand img{height:46px;width:46px}
+  .hero{min-height:0;padding-top:96px}
+  .hero-grid{grid-template-columns:1.3fr 1fr;gap:1.5rem}
+  .hero-art{max-width:260px}
+  .chip,.badge{display:none}
+  .page-hero{padding:104px 0 28px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
