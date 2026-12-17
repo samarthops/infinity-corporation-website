@@ -101,6 +101,12 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto|tel|http)/.test(h)) return;
+    var u = new URL(a.href);
+    if (u.hash && u.pathname === location.pathname && u.search === location.search) {
+      /* jump within this page: no reload follows, so never fade out */
+      if (burger) { burger.classList.remove('open'); links.classList.remove('open'); document.body.style.overflow = ''; }
+      return;
+    }
     if (reduce) return;
     e.preventDefault();
     document.body.classList.add('leaving');

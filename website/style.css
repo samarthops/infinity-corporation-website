@@ -11,8 +11,9 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden;animation:pageIn .6s var(--ease) both}
 body.leaving{animation:pageOut .25s ease forwards}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes pageOut{to{opacity:0;transform:translateY(-8px)}}
+/* opacity only: a transform on body stops the header, menu and sticky button from staying fixed */
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes pageOut{to{opacity:0}}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -38,7 +39,12 @@ em.hl{font-style:italic;color:var(--teal)}
 
 /* header */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;transition:background .3s,box-shadow .3s,padding .3s}
-.site-header.scrolled{background:rgba(251,247,241,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:8px 0}
+.site-header.scrolled{box-shadow:0 1px 0 var(--line);padding:8px 0}
+/* the open menu must cover the sticky quote button */
+.site-header:has(.burger.open){z-index:65}
+/* blur sits on a layer: on the header itself it would trap the fixed mobile menu inside it */
+.site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,247,241,.88);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}
+.site-header.scrolled::before{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand img{height:58px;width:58px;object-fit:contain;transition:height .3s,width .3s}
 .scrolled .brand img{height:46px;width:46px}
